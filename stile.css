@@ -185,6 +185,8 @@ dialog .riga{min-height:58px}
 .due:has(.nm){padding:9px 0;align-items:flex-start}
 .lt .tx b{color:var(--ink)}
 .p h2 .tasto{background:var(--chiaro);width:44px;height:44px;margin:-10px 0}
+.tim em.rec{background:var(--giallo)}
+.con{font-size:16px;font-weight:600;color:#F3E8DA}
 :root{--sopra:calc(env(safe-area-inset-top,0px) + 56px)}
 .tiles.terna{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tiles.terna .tile{padding:12px 10px}
