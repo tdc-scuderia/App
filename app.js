@@ -79,9 +79,9 @@ const adesso=()=>{const x=new Date();ora=x.getHours()+':'+String(x.getMinutes())
 function entra(r,n){D=r;D.pin=n;G={};adesso();V='home';K=0;pagina()}
 
 let scelta=0;
-function scegliFoto(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.append(i);scelta=Date.now();i.onchange=()=>{scelta=0;const f=i.files[0];i.remove();if(f)carica(f)};i.click()}
-const ritaglio=f=>new Promise((ok,no)=>{const l=new FileReader();l.onerror=no;l.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const l2=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=Math.min(480,l2);c.getContext('2d').drawImage(im,(im.width-l2)/2,(im.height-l2)/2,l2,l2,0,0,c.width,c.height);let u=c.toDataURL('image/jpeg',.82);if(u.length>190000)u=c.toDataURL('image/jpeg',.6);ok(u)};im.src=l.result};l.readAsDataURL(f)});
-async function carica(f){const prima=D;if(!prima)return;pagina('Carico la foto…');try{const foto=await ritaglio(f),r=await chiedi({z:'f',t:T,h:Z,foto});if(D!==prima)return;if(!r.ok){if(r.m==='err')return pagina('Questa foto non si può caricare.');return apri()}D.x2.e=foto;pagina('Foto cambiata.')}catch{if(D===prima)pagina('Non riesco a caricare la foto. Riprova tra poco.')}}
+function scegliFoto(n){const i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.append(i);scelta=Date.now();i.onchange=()=>{scelta=0;const f=i.files[0];i.remove();if(f)carica(f,n)};i.click()}
+const ritaglio=(f,quadra)=>new Promise((ok,no)=>{const l=new FileReader();l.onerror=no;l.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const l2=Math.min(im.width,im.height),w=quadra?l2:im.width,h=quadra?l2:im.height,k=Math.min(1,(quadra?480:640)/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,c.width,c.height);let u=c.toDataURL('image/jpeg',.82);if(u.length>190000)u=c.toDataURL('image/jpeg',.6);ok(u)};im.src=l.result};l.readAsDataURL(f)});
+async function carica(f,n){const prima=D;if(!prima)return;pagina('Carico la foto…');try{const h=n===undefined?null:prima.x4[n],foto=await ritaglio(f,!h),r=await chiedi({z:'f',t:T,h:Z,foto,...(h?{c:h.g}:{})});if(D!==prima)return;if(!r.ok){if(r.m==='err')return pagina('Questa foto non si può caricare.');return apri()}(h||D.x2).e=foto;pagina('Foto cambiata.')}catch{if(D===prima)pagina('Non riesco a caricare la foto. Riprova tra poco.')}}
 
 function vai(v){if(v===V)return;if(v==='home'){pile=[];V=v}else{if(V==='home'||v==='uno'){pile.push(V);try{history.pushState(1,'');storia=1}catch{}}V=v}pagina();scrollTo(0,0)}
 function scendi(){attesaPop=0;if(!D)return;if(G.cambio){G={};return pagina()}if(!pile.length)return;V=pile.pop();pagina();scrollTo(0,0)}
@@ -103,7 +103,7 @@ const dati3=p=>`<div class="tiles terna"><div class="tile"><span class="mu">Aper
 const volto=(foto,testo)=>`<span class="ini"${foto?` style="background-image:url(${esc(foto)})"`:''}>${foto?'':testo}</span>`;
 const sotto=h=>esc([h.b,h.c.toLowerCase()].filter(Boolean).join(', '));
 const righe=(t,L)=>{const x=L.filter(y=>y[1]);return x.length?`<section class="p"><h2>${t}</h2>${x.map(([a,b])=>`<div class="kv"><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</section>`:''};
-const riga=(i,t,s,d='',a='')=>`<${a?`button type="button" data-a="${a}"`:'div'} class="riga"><span class="ini q">${ic(i,19)}</span><div class="tx"><b>${t}</b><span>${s}</span></div>${d}</${a?'button':'div'}>`;
+const riga=(i,t,s,d='',a='',v='')=>`<${a?`button type="button" data-a="${a}" data-v="${v}"`:'div'} class="riga"><span class="ini q">${ic(i,19)}</span><div class="tx"><b>${t}</b><span>${s}</span></div>${d}</${a?'button':'div'}>`;
 function avvisi(){const o=[],P=D.x2;for(const h of D.x4)for(const c of cure(h))if(c.m<=30)o.push([c.i,c.n+' di '+esc(h.a),dista(c.m),tono(c.m)]);
 if(P.g&&P.g[2]!=='v')o.push(['stethoscope','Certificato medico',P.g[1]<0?'Scaduto':'Scade tra '+pl(P.g[1],'giorno','giorni'),P.g[2]]);
 for(const p of attivi())for(const [,b] of recuperi(p))o.push(['clock','Lezione da recuperare','Entro il '+corta(b),'g']);return o}
@@ -114,7 +114,7 @@ ${h3('I tuoi dati')}<section class="p"><div class="rcav">${volto(P.e,esc(P.f))}<
 ${P.g?`<section class="p righe">${riga('stethoscope','Certificato medico',lunga(P.g[0]),`<div class="va ${P.g[2]}"><b>${P.g[1]<0?'Scaduto':quanto(P.g[1])}</b><span>${P.g[2]==='r'?'da rinnovare':P.g[2]==='g'?'in scadenza':'valido'}</span></div>`)}</section>`:''}
 ${righe('Tesseramento',[['Tessera FISE',P.h],['Patente',P.i]])}${righe('Contatti',[['Telefono',P.j],['Secondo telefono',P.k],['Email',P.l],['Indirizzo',P.m],['Nascita',lunga(P.n)]])}
 <span class="mu centro">Qualcosa è sbagliato? Dillo al maneggio.</span>`]},
-due(){return ['Cavallo',D.x4.map(h=>`<div class="ta"><div class="ft hf"${h.e?` style="background-image:url(${esc(h.e)})"`:''}><div class="no2"><b>${esc(h.a)}</b>${sotto(h)}</div></div></div>${h3('Scadenze')}<div class="gsc2">${cure(h).map(cura).join('')||'<span class="mu">Nessuna cura registrata.</span>'}</div>${righe('Dati',[['Razza',h.b],['Manto',h.c],['Microchip',h.d]])}`).join('')]},
+due(){return ['Cavallo',D.x4.map((h,n)=>`<div class="ta"><div class="ft hf"${h.e?` style="background-image:url(${esc(h.e)})"`:''}><div class="no2"><b>${esc(h.a)}</b>${sotto(h)}</div></div></div>${D.x2.o&&h.g?`<section class="p righe">${riga('camera','Cambia foto','La vede anche il maneggio',freccia,'foto',n)}</section>`:''}${h3('Scadenze')}<div class="gsc2">${cure(h).map(cura).join('')||'<span class="mu">Nessuna cura registrata.</span>'}</div>${righe('Dati',[['Razza',h.b],['Manto',h.c],['Microchip',h.d]])}`).join('')]},
 tre(){const pallini=p=>`<div class="pal">${Array.from({length:p.d},(_,i)=>`<i${i<p.e?' class="on"':''}></i>`).join('')}</div>`;
 const t=(p,v)=>`<button type="button" class="tk${v?' ar':''}" data-a="uno" data-v="${D.x3.indexOf(p)}"><div class="mt${v?' sp':''}"><b>${v?p.d:Math.max(0,p.d-p.e)}</b>${v?'lezioni':'rimaste'}</div><div class="cr"><p><span>${v?'Dal '+breve(p.a):p.d+' lezioni'}</span><b class="${p.f===3?'r':p.f===1?'g':p.f===0?'v':''}">${scad(p)}</b></p><span class="so">${p.g?'Saldato il '+corta(p.g):'Da saldare'}${v?'':', scade il '+breve(p.b)}</span><div class="riga-pal">${pallini(p)}<em>${p.e} di ${p.d} fatte</em></div></div></button>`;
 const A=attivi(),V_=vecchi();return ['Pacchetti',`${A.length?h3('Attivo')+A.map(p=>t(p)).join(''):''}${V_.length?h3('Precedenti')+V_.map(p=>t(p,1)).join(''):''}${D.x3.length?'':'<section class="p"><span class="mu">Ancora nessun pacchetto.</span></section>'}`]},
@@ -137,7 +137,7 @@ if(a==='annulla'||a==='indietro')return indietro();
 if(a==='va')vai(v);else if(a==='uno'){K=+v;vai('uno')}
 else if(a==='avvisi')foglio();else if(a==='chiudi')$('#foglio').close()
 else if(a==='colore'){S.c=v;ricorda();vesti().then(()=>pagina())}else if(a==='decoro'){S.d=+v;ricorda();pagina()}
-else if(a==='foto')scegliFoto();else if(a==='cambia'){G={p:'vecchio',n:D.pin,v:'',m:'',cambio:1};tastiera()}else if(a==='esci')apri()});
+else if(a==='foto')scegliFoto(v?+v:undefined);else if(a==='cambia'){G={p:'vecchio',n:D.pin,v:'',m:'',cambio:1};tastiera()}else if(a==='esci')apri()});
 document.addEventListener('keydown',e=>{if(!G.p)return;if(/^\d$/.test(e.key))cifra(e.key);else if(e.key==='Backspace')cifra('x')});
 let gesto=null,mosso=0;
 const muovi=(el,a,v)=>el.style.transform=v?`translate${a}(${v}px)`:'';
