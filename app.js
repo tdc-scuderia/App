@@ -62,17 +62,16 @@ if(!r.ok)return fermo(TESTI[r.m]?r.m:'err');
 G=r.n?{p:'entra',n:r.n,v:'',m:r.w?attesa(r.w):''}:{p:'nuovo',n:4,v:'',m:''};tastiera()}
 const attesa=w=>'Troppi tentativi. Riprova tra '+pl(Math.ceil(w/60),'minuto','minuti')+'.';
 const TITOLI={entra:'Inserisci il tuo PIN',nuovo:'Scegli il tuo PIN',ripeti:'Ripeti il PIN',vecchio:'Il PIN di adesso'};
-function tastiera(){disegna(`<div class="ingresso">${G.cambio?'<div class="testa2 lato"><button type="button" class="ind" data-a="annulla">'+ic('chevron-left',19)+'Impostazioni</button></div>':''}<img src="${LOGO}" alt="Logo"><b>${TITOLI[G.p]}</b>${G.p==='nuovo'?`<div class="sg">${[4,6].map(n=>`<button type="button" class="${G.n===n?'on':''}" data-a="lungo" data-v="${n}">${n} cifre</button>`).join('')}</div>`:''}<div class="punti">${Array.from({length:G.n},(_,i)=>`<i${i<G.v.length?' class="on"':''}></i>`).join('')}</div><span class="avviso" role="status">${esc(G.m)}</span><div class="tasti">${[1,2,3,4,5,6,7,8,9,'',0,'x'].map(n=>n===''?'<span></span>':`<button type="button" data-a="tasto" data-v="${n}" aria-label="${n==='x'?'Cancella':n}">${n==='x'?ic('chevron-left',24):n}</button>`).join('')}</div></div>`)}
+function tastiera(){disegna(`<div class="ingresso">${G.cambio?'<div class="testa2 lato"><button type="button" class="ind" data-a="annulla">'+ic('chevron-left',19)+'Impostazioni</button></div>':''}<img src="${LOGO}" alt="Logo"><b>${TITOLI[G.p]}</b>${G.p==='nuovo'?`<div class="sg">${[4,6].map(n=>`<button type="button" class="${G.n===n?'on':''}" data-a="lungo" data-v="${n}">${n} cifre</button>`).join('')}</div>`:''}<div class="punti">${Array.from({length:G.n},(_,i)=>`<i${i<G.v.length||G.fa?' class="on"':''}></i>`).join('')}</div><span class="avviso" role="status">${esc(G.m)}</span><div class="tasti${G.fa?' spin':''}">${[1,2,3,4,5,6,7,8,9,'',0,'x'].map(n=>n===''?'<span></span>':`<button type="button" data-a="tasto" data-v="${n}" aria-label="${n==='x'?'Cancella':n}">${n==='x'?ic('chevron-left',24):n}</button>`).join('')}</div></div>`)}
 async function cifra(x){if(!G.p||G.fa)return;if(x==='x'){G.v=G.v.slice(0,-1);return tastiera()}if(G.v.length>=G.n)return;G.v+=x;G.m='';tastiera();if(G.v.length<G.n)return;
 const pin=G.v;G.v='';
 if(G.p==='nuovo'){if(facile(pin)){G.m='Questo è troppo facile: scegline un altro.';return tastiera()}G.primo=pin;G.p='ripeti';return tastiera()}
 if(G.p==='ripeti'&&pin!==G.primo){G.p='nuovo';G.m='I due PIN non sono uguali.';return tastiera()}
 G.fa=1;G.m='Controllo…';tastiera();
 try{const h=await sigillo(pin);
-if(G.p==='vecchio'){G={p:'nuovo',n:G.n,v:'',m:'',cambio:1,vecchio:h};return tastiera()}
-const o=G.cambio?{z:'c',t:T,h:G.vecchio,k:h,n:G.n}:G.p==='ripeti'?{z:'n',t:T,h,n:G.n}:{z:'o',t:T,h};
+const o=G.p==='vecchio'?{z:'o',t:T,h}:G.cambio?{z:'c',t:T,h:G.vecchio,k:h,n:G.n}:G.p==='ripeti'?{z:'n',t:T,h,n:G.n}:{z:'o',t:T,h};
 const r=await chiedi(o);G.fa=0;
-if(r.ok){Z=G.cambio?o.k:h;if(G.cambio){const n=G.n;G={};D.pin=n;V='set';return pagina('PIN cambiato.')}return entra(r,G.n)}
+if(r.ok){if(G.p==='vecchio'){G={p:'nuovo',n:G.n,v:'',m:'',cambio:1,vecchio:h};return tastiera()}Z=G.cambio?o.k:h;if(G.cambio){const n=G.n;G={};D.pin=n;V='set';return pagina('PIN cambiato.')}return entra(r,G.n)}
 if(r.m==='pin'){G=G.cambio?{p:'vecchio',n:D.pin,v:'',m:'',cambio:1}:{...G,p:'entra',v:''};G.m='PIN sbagliato. '+(r.r===1?'Resta un tentativo.':'Restano '+r.r+' tentativi.');return tastiera()}
 if(r.m==='wait'){G={p:'entra',n:G.cambio?D.pin:G.n,v:'',m:attesa(r.w)};D=null;return tastiera()}
 fermo(TESTI[r.m]?r.m:'err')}catch{G.fa=0;fermo('err')}}
