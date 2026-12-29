@@ -65,6 +65,10 @@ h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;
 .d1::before{--deco:var(--deco1)}
 .d2::before{--deco:var(--deco2)}
 .d3::before{--deco:var(--deco3)}
+.su{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.su>div{line-height:1.25;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su small{font-size:13px;color:#F3E8DA;display:block}
+.su b{font-size:17px}
 [data-a=miaFoto]{position:relative}
 .big{font-size:39px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
 .lab{font-size:14px;color:#F3E8DA}
@@ -255,3 +259,5 @@ body.scuro.f0::after{left:-12%;top:76%;bottom:auto;transform:scaleX(-1);opacity:
 .scuro .punti i.on{background:#F0E4D3}
 .scuro .tasti button{background:#ffffffeb;box-shadow:0 4px 14px #0005}
 .scuro .ingresso .btn.pieno{background:#F0E4D3;color:#2A1808}
+.tim>span{position:relative}
+.tim>span>em{background:var(--giallo)}
