@@ -315,3 +315,6 @@ body.scuro #fascia{display:none}
 .scuro .tasti button:active{background:#ffffff4d}
 :root{color-scheme:only light}
 .pgare.fine{margin:0;flex:none}
+.hf .fcam{position:absolute;z-index:2;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;background:#fff;color:#3A2410;display:grid;place-items:center;box-shadow:0 1px 4px #0006}
+.hf .fcam::after{content:"";position:absolute;inset:-5px}
+.hf .fcam~.no2{right:60px}
