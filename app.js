@@ -93,9 +93,9 @@ async function aggiorna(){const prima=D;try{const r=await chiedi({z:'o',t:T,h:Z}
 
 const h3=t=>`<div class="h3">${t}</div>`,freccia=`<span class="freccia">${ic('chevron-right',17)}</span>`;
 const sconosciuti=['Ferratura','Vaccino','Dentista','Vermifugo'],ICONE=['magnet','syringe','dente','pill'];
-const cure=h=>h.f.map(([n,u,lim])=>{const entro=piu(u,lim);return {n:sconosciuti[n],i:ICONE[n],u,entro,m:tra(D.x1,entro)}}).sort((a,b)=>a.m-b.m);
-const tono=m=>m<0?'r':m<=30?'g':'v',dista=m=>m<0?'Scaduta da '+pl(-m,'giorno','giorni'):m===0?'Oggi':'Tra '+pl(m,'giorno','giorni');
-const cura=c=>`<div class="sc ${tono(c.m)}"><div class="tsc">${ic(c.i,19)}<b>${c.n}</b></div><div class="gsc">${d8(c.entro).getUTCDate()}<span>${MM[d8(c.entro).getUTCMonth()].slice(0,3)}${c.entro.slice(0,4)!==D.x1.slice(0,4)?' '+c.entro.slice(0,4):''}</span></div><div class="qsc">${dista(c.m)}</div><div class="usc">Ultima: ${corta(c.u)}</div></div>`;
+const cure=h=>h.f.map(([n,u,lim])=>{const entro=piu(u,lim);return {n:sconosciuti[n],i:ICONE[n],u,entro,m:tra(D.x1,entro),s:Math.min(30,Math.round(tra(u,entro)/3))}}).sort((a,b)=>a.m-b.m);
+const tono=(m,s)=>m<0?'r':m<=s?'g':'v',dista=m=>m<0?'Scaduta da '+pl(-m,'giorno','giorni'):m===0?'Oggi':'Tra '+pl(m,'giorno','giorni');
+const cura=c=>`<div class="sc ${tono(c.m,c.s)}"><div class="tsc">${ic(c.i,19)}<b>${c.n}</b></div><div class="gsc">${d8(c.entro).getUTCDate()}<span>${MM[d8(c.entro).getUTCMonth()].slice(0,3)}${c.entro.slice(0,4)!==D.x1.slice(0,4)?' '+c.entro.slice(0,4):''}</span></div><div class="qsc">${dista(c.m)}</div><div class="usc">Ultima: ${corta(c.u)}</div></div>`;
 const attivi=()=>D.x3.filter(p=>p.i),vecchi=()=>D.x3.filter(p=>!p.i).sort((a,b)=>a.a<b.a?1:-1);
 const GG='Domenica Lunedì Martedì Mercoledì Giovedì Venerdì Sabato'.split(' ');
 const prossime=()=>D.x5?`${h3('Le prossime lezioni')}<section class="p righe">${D.x5.map(([d,o])=>{const g=tra(D.x1,d);return riga('calendar',GG[d8(d).getUTCDay()]+' '+d8(d).getUTCDate()+' '+MM[d8(d).getUTCMonth()],o?'alle '+o:'',`<div class="va"><span>${g>1?'Tra '+quanto(g):quanto(g)}</span></div>`)}).join('')||'<div class="riga"><span class="mu">Nessuna lezione in programma.</span></div>'}</section>`:'';
@@ -111,7 +111,7 @@ const riga=(i,t,s,d='',a='',v='')=>`<${a?`button type="button" data-a="${a}" dat
 const CERT='Certificato medico',lungo=d=>corta(d).replace(/ \d{4}$/,'')+' '+d.slice(0,4);
 const pillola=h=>h.h?`<span class="pgare ${h.h[2]}">${ic('shield-check',13)}${CERT}${h.h[2]==='v'?' fino al '+lungo(h.h[0]):h.h[2]==='g'?' in scadenza':' scaduto'}</span>`:'';
 const avvisoGare=h=>h.h&&h.h[2]!=='v'?`<div class="agare ${h.h[2]}">${ic('shield-check',20)}<span>Certificato medico ${h.h[2]==='r'?'scaduto il '+lungo(h.h[0]):'in scadenza: scade il '+lungo(h.h[0])+', '+(h.h[1]?'tra '+pl(h.h[1],'giorno','giorni'):'oggi')}.</span></div>`:'';
-function avvisi(){const o=[],P=D.x2;for(const h of D.x4)if(h.h&&h.h[2]!=='v')o.push(['shield-check','Certificato medico di '+esc(h.a),h.h[2]==='r'?'Scaduto':'Scade tra '+pl(h.h[1],'giorno','giorni'),h.h[2]]);for(const h of D.x4)for(const c of cure(h))if(c.m<=30)o.push([c.i,c.n+' di '+esc(h.a),dista(c.m),tono(c.m)]);
+function avvisi(){const o=[],P=D.x2;for(const h of D.x4)if(h.h&&h.h[2]!=='v')o.push(['shield-check','Certificato medico di '+esc(h.a),h.h[2]==='r'?'Scaduto':'Scade tra '+pl(h.h[1],'giorno','giorni'),h.h[2]]);for(const h of D.x4)for(const c of cure(h))if(c.m<=c.s)o.push([c.i,c.n+' di '+esc(h.a),dista(c.m),tono(c.m,c.s)]);
 if(P.g&&P.g[2]!=='v')o.push(['stethoscope','Certificato medico',P.g[1]<0?'Scaduto':'Scade tra '+pl(P.g[1],'giorno','giorni'),P.g[2]]);
 for(const p of attivi())for(const [,b] of recuperi(p))o.push(['clock','Lezione da recuperare','Entro il '+corta(b),'g']);return o}
 const PAG={

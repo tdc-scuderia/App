@@ -187,6 +187,25 @@ dialog .riga{min-height:58px}
 .p h2 .tasto{background:var(--chiaro);width:44px;height:44px;margin:-10px 0}
 .tim em.rec{background:var(--giallo)}
 .con{font-size:16px;font-weight:600;color:#F3E8DA}
+.sc{background:#fff;border-radius:20px;padding:14px 14px 13px;min-width:0}
+.tsc{display:flex;align-items:center;gap:7px;color:var(--acc)}
+.tsc b{color:var(--ink);font-size:13.5px}
+.gsc{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1;margin:12px 0 8px}
+.gsc span{font-size:15px;font-weight:700;margin-left:5px;letter-spacing:0}
+.qsc{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.sc.r .qsc{background:#FBE9E5;color:var(--r)}
+.sc.g .qsc{background:#FBF0C9;color:var(--g)}
+.sc.v .qsc{background:#E5F2EA;color:#17603C}
+.sc.r .gsc{color:var(--r)}
+.sc.g .gsc{color:var(--g)}
+.sc.v .gsc{color:#17603C}
+.usc{font-size:11.5px;color:var(--muted);margin-top:8px}
+.pgare{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin-top:6px;border-radius:20px;padding:4px 10px;font-size:11.5px;line-height:1.3;font-weight:700;text-shadow:none}
+.pgare svg{flex:none}
+.pgare.v{background:#E5F2EA;color:#17603C}
+.pgare.g{background:#FBF0C9;color:var(--g)}
+.pgare.r{background:#FBE9E5;color:var(--r)}
+button.sc{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:0}
 :root{--sopra:calc(env(safe-area-inset-top,0px) + 56px)}
 .tiles.terna{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tiles.terna .tile{padding:12px 10px}
