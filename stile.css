@@ -291,3 +291,7 @@ body.scuro.f0::after{left:-12%;top:76%;bottom:auto;transform:scaleX(-1);opacity:
 .pgare.v{background:#E3F1E8;color:#17603A}
 .pgare.g,.agare.g{background:#FCF0CB;color:#7A5200}
 .pgare.r,.agare.r{background:#FBE9E6;color:#A32318}
+.rcav .tx .pgare{white-space:normal;overflow:visible;font-size:11.5px}
+.rcav .tx .pgare.v{color:#17603A}
+.rcav .tx .pgare.g{color:#7A5200}
+.rcav .tx .pgare.r{color:#A32318}

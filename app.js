@@ -131,7 +131,7 @@ set(){return ['Impostazioni',`${h3('Colore')}<section class="p cl9">${TEMI.map((
 ${h3('Decoro della card')}<div class="dec">${DECORI.map(([n],i)=>`<button type="button" class="${i===S.d?'on':''}" data-a="decoro" data-v="${i}" aria-pressed="${i===S.d}"><span class="mi scu d${i}">${i===S.d?`<span class="sp">${ic('check',15)}</span>`:''}</span>${n}</button>`).join('')}</div>
 ${D.x2.o?`${h3('La tua foto')}<section class="p righe">${riga('camera','Cambia foto','La vede anche il maneggio',freccia,'foto')}</section>`:''}
 ${h3('Accesso')}<section class="p righe">${riga('lock','Cambia PIN','',freccia,'cambia')}${riga('log-out','Esci','Per rientrare serve il PIN',freccia,'esci')}</section>
-<span class="mu centro">Versione 1.0</span>`]}};
+<span class="mu centro">Versione 1.0.1</span>`]}};
 function disegna(corpo,titolo='',sott='',nav='',campana='',faccia=''){$('#tit').classList.toggle('vol',!!faccia);$('#tit').innerHTML=titolo?faccia+`<b>${titolo}</b><span>${sott}</span>`:'';$('#app').innerHTML=corpo;$('#nav').innerHTML=nav;$('#nav').hidden=!nav;$('#c').innerHTML=campana;document.body.classList.toggle('senza-barra',!nav);
 for(const x of [document.body,document.documentElement])x.classList.toggle('scuro',!nav);[0,1,2,3].forEach(i=>document.body.classList.toggle('f'+i,!nav&&i===S.d));const f=$('#foglio');if(f.open)f.close()}
 function pagina(msg=''){const [t,corpo,s]=PAG[V](),n=avvisi().length,voci=[['home','layout-grid','Home'],...(D.x4.length?[['due','k','Cavallo']]:[]),['tre','ticket','Pacchetti'],['set','settings','Impostazioni']],on=V==='uno'?'tre':V;
