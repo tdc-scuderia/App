@@ -309,3 +309,7 @@ body.scuro.f0::after{left:-12%;top:76%;bottom:auto;transform:scaleX(-1);opacity:
 .vi small{display:block;color:var(--muted);font-size:12px;margin-top:3px;white-space:pre-line}
 .tutte{display:block;width:100%;border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:700;text-align:center;padding:13px 0 2px}
 .riga .tx span:empty{display:none}
+#fascia{position:fixed;z-index:5;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--fondo)}
+body.scuro #fascia{display:none}
+.scuro .tasti button{background:#ffffff26;color:#fff;box-shadow:none}
+.scuro .tasti button:active{background:#ffffff4d}
