@@ -265,3 +265,10 @@ body.scuro.f0::after{left:-12%;top:76%;bottom:auto;transform:scaleX(-1);opacity:
 .tim>span>em{background:var(--giallo)}
 #tit.vol{grid-template-columns:auto minmax(0,1fr);column-gap:12px}
 #tit.vol .ini{grid-row:1/3;width:45px;height:45px;font-size:15px;color:var(--acc)}
+.pgare{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin-top:7px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;line-height:1.3}
+.no2 .pgare,.rcav .tx .pgare{display:flex}
+.agare{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:12px;border-radius:18px;font-size:14px;line-height:1.35}
+.agare .ic{flex:none}
+.pgare.v{background:#E3F1E8;color:#17603A}
+.pgare.g,.agare.g{background:#FCF0CB;color:#7A5200}
+.pgare.r,.agare.r{background:#FBE9E6;color:#A32318}
