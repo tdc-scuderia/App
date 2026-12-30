@@ -72,6 +72,7 @@ h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;
 [data-a=miaFoto]{position:relative}
 .big{font-size:39px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
 .lab{font-size:14px;color:#F3E8DA}
+.chi{font-size:13.5px;font-weight:600}
 .tre{display:flex;justify-content:space-between}
 .tre>*{font-size:12.5px;color:#F3E8DA}
 .tre b{display:block;font-size:19px;color:#fff}
@@ -163,6 +164,7 @@ dialog::backdrop{background:#1c1007d0}
 .sg{display:flex;background:#ECE7DF;border-radius:14px;padding:3px}
 .sg button{flex:1;text-align:center;padding:10px 2px;min-height:42px;border-radius:11px;font-size:13px;font-weight:600;white-space:nowrap}
 .sg .on{background:#fff;color:var(--acc);box-shadow:0 1px 4px #3a240f26}
+.nota{font-size:13.5px;line-height:1.45;color:#5E574E}
 dialog .riga{min-height:58px}
 #msg{position:fixed;z-index:20;inset:auto 18px calc(88px + var(--sotto)*.55);width:auto;margin:0 auto;max-width:440px;background:var(--barra);color:#fff;border:0;border-radius:18px;padding:13px 16px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:14px;line-height:1.35}
 #msg:not(:popover-open):not(.fermo){display:none}
@@ -182,6 +184,7 @@ dialog .riga{min-height:58px}
 .tim button:nth-child(3n) .tb{transform:rotate(-3deg)}
 .tx span:has(.nr){white-space:normal}
 .tf .chiudi{outline:0}
+.chi b{display:block;font-size:15px;line-height:1.45;font-weight:600;max-width:62%;overflow-wrap:anywhere}
 .due:has(.nm){padding:9px 0;align-items:flex-start}
 .lt .tx b{color:var(--ink)}
 .p h2 .tasto{background:var(--chiaro);width:44px;height:44px;margin:-10px 0}
@@ -295,3 +298,14 @@ body.scuro.f0::after{left:-12%;top:76%;bottom:auto;transform:scaleX(-1);opacity:
 .rcav .tx .pgare.v{color:#17603A}
 .rcav .tx .pgare.g{color:#7A5200}
 .rcav .tx .pgare.r{color:#A32318}
+.cura{background:#E7F0FA;border-radius:16px;padding:12px 14px;color:#24507E;margin:10px 0 2px}
+.cura span{display:flex;gap:7px;align-items:center;font-size:12.5px;font-weight:700}
+.cura b{display:block;color:var(--ink);font-size:15px;margin-top:4px;line-height:1.35;white-space:pre-line}
+.vi{padding:12px 0;border-bottom:1px solid #EEE7DD;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.vi:last-child{border-bottom:0;padding-bottom:2px}
+.vi .th{display:flex;justify-content:space-between;gap:10px}
+.vi .th span{color:var(--muted);font-size:12px;text-align:right}
+.vi p{margin:3px 0 0;white-space:pre-line}
+.vi small{display:block;color:var(--muted);font-size:12px;margin-top:3px;white-space:pre-line}
+.tutte{display:block;width:100%;border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:700;text-align:center;padding:13px 0 2px}
+.riga .tx span:empty{display:none}

@@ -111,6 +111,11 @@ const riga=(i,t,s,d='',a='',v='')=>`<${a?`button type="button" data-a="${a}" dat
 const CERT='Certificato medico',lungo=d=>corta(d).replace(/ \d{4}$/,'')+' '+d.slice(0,4);
 const pillola=h=>h.h?`<span class="pgare ${h.h[2]}">${ic('shield-check',13)}${CERT}${h.h[2]==='v'?' fino al '+lungo(h.h[0]):h.h[2]==='g'?' in scadenza':' scaduto'}</span>`:'';
 const avvisoGare=h=>h.h&&h.h[2]!=='v'?`<div class="agare ${h.h[2]}">${ic('shield-check',20)}<span>Certificato medico ${h.h[2]==='r'?'scaduto il '+lungo(h.h[0]):'in scadenza: scade il '+lungo(h.h[0])+', '+(h.h[1]?'tra '+pl(h.h[1],'giorno','giorni'):'oggi')}.</span></div>`:'';
+const giorno3=d=>breve(d)+(d.slice(0,4)!==D.x1.slice(0,4)?' '+d.slice(0,4):'');
+const visita=([d,chi,nota,c],conCura)=>`<div class="vi"><div class="th"><b>${giorno3(d)}</b><span>${esc(chi)}</span></div>${nota?`<p>${esc(nota)}</p>`:''}${conCura&&c?`<small>${esc(c[0])}${c[1]?', fino al '+giorno3(c[1]):''}</small>`:''}</div>`;
+const visite=(h,n)=>{const L=h.i||[];if(!L.length)return '';const corso=L.map(v=>v[3]).filter(c=>c&&(!c[1]||c[1]>=D.x1));
+return `<section class="p"><h2>Visite e cure</h2>${corso.map(c=>`<div class="cura"><span>${ic('pill',16)}Cura in corso${c[1]?', fino al '+giorno3(c[1]):''}</span><b>${esc(c[0])}</b></div>`).join('')}${L.slice(0,3).map(v=>visita(v,v[3]&&!corso.includes(v[3]))).join('')}${L.length>3?`<button type="button" class="tutte" data-a="visite" data-v="${n}">Vedi tutte le visite (${L.length})</button>`:''}</section>`};
+function tutte(h){$('#foglio').innerHTML=`<div class="man"></div><div class="tf"><b>Visite di ${esc(h.a)}</b><span><button type="button" class="chiudi" data-a="chiudi">Chiudi</button></span></div><div class="corpo"><section class="p">${h.i.map(v=>visita(v,true)).join('')}</section></div>`;$('#foglio').showModal()}
 function avvisi(){const o=[],P=D.x2;for(const h of D.x4)if(h.h&&h.h[2]!=='v')o.push(['shield-check','Certificato medico di '+esc(h.a),h.h[2]==='r'?'Scaduto':'Scade tra '+pl(h.h[1],'giorno','giorni'),h.h[2]]);for(const h of D.x4)for(const c of cure(h))if(c.m<=c.s)o.push([c.i,c.n+' di '+esc(h.a),dista(c.m),tono(c.m,c.s)]);
 if(P.g&&P.g[2]!=='v')o.push(['stethoscope','Certificato medico',P.g[1]<0?'Scaduto':'Scade tra '+pl(P.g[1],'giorno','giorni'),P.g[2]]);
 for(const p of attivi())for(const [,b] of recuperi(p))o.push(['clock','Lezione da recuperare','Entro il '+corta(b),'g']);return o}
@@ -119,19 +124,18 @@ home(){const P=D.x2,A=attivi();return ['Ciao, '+esc(P.a),`${h3(A.length>1?'I tuo
 ${prossime()}
 ${D.x4.map(h=>`${h3('Il tuo cavallo')}<button type="button" class="p" data-a="va" data-v="due"><div class="rcav">${volto(h.e,ic('k',24))}<div class="tx"><b>${esc(h.a)}</b><span>${sotto(h)}</span>${pillola(h)}</div>${freccia}</div></button>${avvisoGare(h)}<div class="gsc2">${cure(h).slice(0,2).map(cura).join('')}</div>`).join('')}
 ${h3('I tuoi dati')}<section class="p"><div class="rcav">${volto(P.e,esc(P.f))}<div class="tx"><b>${esc(P.b)}</b><span>${P.c}${P.d!=null?', '+P.d+' anni':''}</span></div></div></section>
-${P.g?`<section class="p righe">${riga('stethoscope','Certificato medico',lunga(P.g[0]),`<div class="va ${P.g[2]}"><b>${P.g[1]<0?'Scaduto':quanto(P.g[1])}</b><span>${P.g[2]==='r'?'da rinnovare':P.g[2]==='g'?'in scadenza':'valido'}</span></div>`)}</section>`:''}
-${righe('Tesseramento',[['Tessera FISE',P.h],['Patente',P.i]])}${righe('Contatti',[['Telefono',mostraTelefono(P.j)],['Secondo telefono',mostraTelefono(P.k)],['Email',P.l],['Indirizzo',P.m],['Nascita',lunga(P.n)]])}
-<span class="mu centro">Qualcosa è sbagliato? Dillo al maneggio.</span>`]},
-due(){return ['Cavallo',D.x4.map((h,n)=>`<div class="ta"><div class="ft hf"${h.e?` style="background-image:url(${esc(h.e)})"`:''}><div class="no2"><b>${esc(h.a)}</b>${sotto(h)}${pillola(h)}</div></div></div>${D.x2.o&&h.g?`<section class="p righe">${riga('camera','Cambia foto','La vede anche il maneggio',freccia,'foto',n)}</section>`:''}${avvisoGare(h)}${h3('Scadenze')}<div class="gsc2">${cure(h).map(cura).join('')||'<span class="mu">Nessuna cura registrata.</span>'}</div>${righe('Dati',[['Razza',h.b],['Manto',h.c],['Microchip',h.d]])}`).join('')]},
+${P.g?`<section class="p righe">${riga('stethoscope','Certificato medico',lunga(P.g[0]),`<div class="va ${P.g[2]}"><b>${P.g[1]<0?'Scaduto':quanto(P.g[1])}</b></div>`)}</section>`:''}
+${righe('Tesseramento',[['Tessera FISE',P.h],['Patente',P.i]])}${righe('Contatti',[['Telefono',mostraTelefono(P.j)],['Secondo telefono',mostraTelefono(P.k)],['Email',P.l],['Indirizzo',P.m],['Nascita',lunga(P.n)]])}`]},
+due(){return ['Cavallo',D.x4.map((h,n)=>`<div class="ta"><div class="ft hf"${h.e?` style="background-image:url(${esc(h.e)})"`:''}><div class="no2"><b>${esc(h.a)}</b>${sotto(h)}${pillola(h)}</div></div></div>${D.x2.o&&h.g?`<section class="p righe">${riga('camera','Cambia foto','',freccia,'foto',n)}</section>`:''}${avvisoGare(h)}${h3('Scadenze')}<div class="gsc2">${cure(h).map(cura).join('')||'<span class="mu">Nessuna cura registrata.</span>'}</div>${visite(h,n)}${righe('Dati',[['Razza',h.b],['Manto',h.c],['Microchip',h.d]])}`).join('')]},
 tre(){const pallini=p=>`<div class="pal">${Array.from({length:p.d},(_,i)=>`<i${i<p.e?' class="on"':''}></i>`).join('')}</div>`;
 const t=(p,v)=>`<button type="button" class="tk${v?' ar':''}" data-a="uno" data-v="${D.x3.indexOf(p)}"><div class="mt${v?' sp':''}"><b>${v?p.d:Math.max(0,p.d-p.e)}</b>${v?'lezioni':'rimaste'}</div><div class="cr"><p><span>${v?'Dal '+breve(p.a):p.d+' lezioni'}</span><b class="${p.f===3?'r':p.f===1?'g':p.f===0?'v':''}">${scad(p)}</b></p><span class="so">${p.g?'Saldato il '+corta(p.g):'Da saldare'}${v?'':', scade il '+breve(p.b)}</span><div class="riga-pal">${pallini(p)}<em>${p.e} di ${p.d} fatte</em></div></div></button>`;
 const A=attivi(),V_=vecchi();return ['Pacchetti',`${A.length?h3('Attivo')+A.map(p=>t(p)).join(''):''}${V_.length?h3('Precedenti')+V_.map(p=>t(p,1)).join(''):''}${D.x3.length?'':'<section class="p"><span class="mu">Ancora nessun pacchetto.</span></section>'}`]},
 uno(){const p=D.x3[K];return ['Pacchetto',`<div class="testa2"><button type="button" class="ind" data-a="indietro">${ic('chevron-left',19)}Pacchetti</button></div>${biglietto(p)}${dati3(p)}`,p.d+' lezioni']},
 set(){return ['Impostazioni',`${h3('Colore')}<section class="p cl9">${TEMI.map(([n,c])=>`<button type="button" class="${c===S.c?'on':''}" data-a="colore" data-v="${c}" aria-pressed="${c===S.c}"><i style="background:${c}">${c===S.c?ic('check',17):''}</i>${n}</button>`).join('')}</section>
 ${h3('Decoro della card')}<div class="dec">${DECORI.map(([n],i)=>`<button type="button" class="${i===S.d?'on':''}" data-a="decoro" data-v="${i}" aria-pressed="${i===S.d}"><span class="mi scu d${i}">${i===S.d?`<span class="sp">${ic('check',15)}</span>`:''}</span>${n}</button>`).join('')}</div>
-${D.x2.o?`${h3('La tua foto')}<section class="p righe">${riga('camera','Cambia foto','La vede anche il maneggio',freccia,'foto')}</section>`:''}
-${h3('Accesso')}<section class="p righe">${riga('lock','Cambia PIN','',freccia,'cambia')}${riga('log-out','Esci','Per rientrare serve il PIN',freccia,'esci')}</section>
-<span class="mu centro">Versione 1.0.1</span>`]}};
+${D.x2.o?`${h3('La tua foto')}<section class="p righe">${riga('camera','Cambia foto','',freccia,'foto')}</section>`:''}
+${h3('Accesso')}<section class="p righe">${riga('lock','Cambia PIN','',freccia,'cambia')}${riga('log-out','Esci','',freccia,'esci')}</section>
+<span class="mu centro">Versione 1.0.2</span>`]}};
 function disegna(corpo,titolo='',sott='',nav='',campana='',faccia=''){$('#tit').classList.toggle('vol',!!faccia);$('#tit').innerHTML=titolo?faccia+`<b>${titolo}</b><span>${sott}</span>`:'';$('#app').innerHTML=corpo;$('#nav').innerHTML=nav;$('#nav').hidden=!nav;$('#c').innerHTML=campana;document.body.classList.toggle('senza-barra',!nav);
 for(const x of [document.body,document.documentElement])x.classList.toggle('scuro',!nav);[0,1,2,3].forEach(i=>document.body.classList.toggle('f'+i,!nav&&i===S.d));const f=$('#foglio');if(f.open)f.close()}
 function pagina(msg=''){const [t,corpo,s]=PAG[V](),n=avvisi().length,voci=[['home','layout-grid','Home'],...(D.x4.length?[['due','k','Cavallo']]:[]),['tre','ticket','Pacchetti'],['set','settings','Impostazioni']],on=V==='uno'?'tre':V;
@@ -143,7 +147,7 @@ if(a==='tasto')return cifra(v);if(a==='riprova')return apri();if(a==='lungo'){G.
 if(!D)return;
 if(a==='annulla'||a==='indietro')return indietro();
 if(a==='va')vai(v);else if(a==='uno'){K=+v;vai('uno')}
-else if(a==='avvisi')foglio();else if(a==='chiudi')$('#foglio').close()
+else if(a==='avvisi')foglio();else if(a==='visite')tutte(D.x4[+v]);else if(a==='chiudi')$('#foglio').close()
 else if(a==='colore'){S.c=v;ricorda();vesti().then(()=>pagina())}else if(a==='decoro'){S.d=+v;ricorda();pagina()}
 else if(a==='foto')scegliFoto(v?+v:undefined);else if(a==='cambia'){G={p:'vecchio',n:D.pin,v:'',m:'',cambio:1};tastiera()}else if(a==='esci')apri()});
 document.addEventListener('keydown',e=>{if(!G.p)return;if(/^\d$/.test(e.key))cifra(e.key);else if(e.key==='Backspace')cifra('x')});
