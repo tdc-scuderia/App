@@ -313,3 +313,4 @@ body.scuro.f0::after{left:-12%;top:76%;bottom:auto;transform:scaleX(-1);opacity:
 body.scuro #fascia{display:none}
 .scuro .tasti button{background:#ffffff26;color:#fff;box-shadow:none}
 .scuro .tasti button:active{background:#ffffff4d}
+:root{color-scheme:only light}
