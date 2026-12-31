@@ -58,7 +58,7 @@ const lunga=d=>d?d8(d).getUTCDate()+' '+MM[d8(d).getUTCMonth()]+' '+d.slice(0,4)
 const pl=(n,u,p)=>n+' '+(n===1?u:p),quanto=g=>g===0?'Oggi':g===1?'Domani':pl(g,'giorno','giorni');
 const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const INSTALLATA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const link=h=>{try{if(APPLE)return h;if(h)localStorage.setItem('l',h);return h||localStorage.getItem('l')}catch{return h}};
+const link=h=>{try{if(APPLE)return h||(INSTALLATA?localStorage.getItem('l'):h);if(h)localStorage.setItem('l',h);return h||localStorage.getItem('l')}catch{return h}};
 const T=link(new URLSearchParams('t='+location.hash.slice(1)).get('t'));
 if(!APPLE)document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="app.webmanifest">');
 let invito=null;
@@ -102,8 +102,28 @@ if(r.ok){if(G.p==='vecchio'){G={p:'nuovo',n:G.n,v:'',m:'',cambio:1,vecchio:h};re
 if(r.m==='pin'){G=G.cambio?{p:'vecchio',n:D.pin,v:'',m:'',cambio:1}:{...G,p:'entra',v:''};G.m='PIN sbagliato. '+(r.r===1?'Resta un tentativo.':'Restano '+r.r+' tentativi.');return tastiera()}
 if(r.m==='wait'){G={p:'entra',n:G.cambio?D.pin:G.n,v:'',m:attesa(r.w)};D=null;return tastiera()}
 fermo(TESTI[r.m]?r.m:'err')}catch{G.fa=0;fermo('err')}}
+let attive=false;
+const PUSH=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function notifiche(){attive=false;if(!D?.x7)return;
+if(APPLE){if(!$('meta[name="apple-mobile-web-app-capable"]'))document.head.insertAdjacentHTML('beforeend','<meta name="apple-mobile-web-app-capable" content="yes">');try{localStorage.setItem('l',T)}catch{}}
+if(!PUSH())return;
+try{const r=await navigator.serviceWorker.register('sw.js'),x=await r.pushManager.getSubscription();attive=!!x&&Notification.permission==='granted'&&D.x7.s.includes(await sha(x.endpoint))}catch{}
+if(D&&V==='set')pagina()}
+async function cambiaNotifiche(){const prima=D;try{
+if(!attive&&await Notification.requestPermission()!=='granted')return pagina('Le notifiche sono bloccate nelle impostazioni del telefono.');
+const r=await navigator.serviceWorker.ready;let x=await r.pushManager.getSubscription();
+if(attive){const q=await chiedi({z:'x',t:T,h:Z,e:x.endpoint});if(!q.ok)return apri();attive=false;return pagina()}
+if(x&&b64(x.options.applicationServerKey||new ArrayBuffer(0))!==D.x7.k){await x.unsubscribe();x=null}
+x=x||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(D.x7.k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
+const q=await chiedi({z:'p',t:T,h:Z,sub:{e:x.endpoint,p:b64(x.getKey('p256dh')),a:b64(x.getKey('auth'))}});
+if(D!==prima)return;if(!q.ok)return pagina('Non riesco ad attivare le notifiche. Riprova tra poco.');
+D.x7.s.push(await sha(x.endpoint));attive=true;pagina(q.arrivata?'Notifiche attive.':'Notifiche attive, ma la prova non è partita.')}
+catch{if(D===prima)pagina('Non riesco ad attivare le notifiche. Riprova tra poco.')}}
+const rigaNotifiche=()=>D.x7&&PUSH()&&(!APPLE||INSTALLATA)?`${h3('Notifiche')}<section class="p righe">${riga('bell',attive?'Spegni le notifiche':'Attiva le notifiche','',freccia,'notifiche')}</section>`:'';
 const adesso=()=>{const x=new Date();ora=x.getHours()+':'+String(x.getMinutes()).padStart(2,'0')};
-function entra(r,n){D=r;D.pin=n;G={};adesso();V='home';K=0;pagina()}
+function entra(r,n){D=r;D.pin=n;G={};adesso();V='home';K=0;pagina();notifiche()}
 
 let scelta=0;
 function scegliFoto(n){const i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.append(i);scelta=Date.now();i.onchange=()=>{scelta=0;const f=i.files[0];i.remove();if(f)carica(f,n)};i.click()}
@@ -114,7 +134,7 @@ function vai(v){if(v===V)return;if(v==='home'){pile=[];V=v}else{if(V==='home'||v
 function scendi(){attesaPop=0;if(!D)return;if(G.cambio){G={};return pagina()}if(!pile.length)return;V=pile.pop();pagina();scrollTo(0,0)}
 function indietro(){if(G.cambio){G={};return pagina()}if(!pile.length)return;if(!storia)return scendi();attesaPop=setTimeout(scendi,350);history.back()}
 addEventListener('popstate',()=>{clearTimeout(attesaPop);if(D&&$('#foglio').open)$('#foglio').close();scendi()});
-async function aggiorna(){const prima=D;try{const r=await chiedi({z:'o',t:T,h:Z});if(D!==prima)return;if(!r.ok)return apri();D=r;D.pin=prima.pin;adesso();if(V==='uno'&&!D.x3[K]||V==='sing'&&!bigliettiSingole()[K])V='tre';if(V==='due'&&!D.x4.length)V='home';pagina()}catch{if(D===prima)pagina('Non riesco ad aggiornare. Riprova tra poco.')}}
+async function aggiorna(){const prima=D;try{const r=await chiedi({z:'o',t:T,h:Z});if(D!==prima)return;if(!r.ok)return apri();D=r;D.pin=prima.pin;adesso();if(V==='uno'&&!D.x3[K]||V==='sing'&&!bigliettiSingole()[K])V='tre';if(V==='due'&&!D.x4.length)V='home';pagina();notifiche()}catch{if(D===prima)pagina('Non riesco ad aggiornare. Riprova tra poco.')}}
 
 const h3=t=>`<div class="h3">${t}</div>`,freccia=`<span class="freccia">${ic('chevron-right',17)}</span>`;
 const sconosciuti=['Ferratura','Vaccino','Dentista','Vermifugo'],ICONE=['magnet','syringe','dente','pill'];
@@ -178,9 +198,10 @@ sing(){const b=D.x6[K];return ['Lezioni singole',`<div class="testa2"><button ty
 set(){return ['Impostazioni',`${h3('Colore')}<section class="p cl9">${TEMI.map(([n,c])=>`<button type="button" class="${c===S.c?'on':''}" data-a="colore" data-v="${c}" aria-pressed="${c===S.c}"><i style="background:${c}">${c===S.c?ic('check',17):''}</i>${n}</button>`).join('')}</section>
 ${h3('Decoro della card')}<div class="dec">${DECORI.map(([n],i)=>`<button type="button" class="${i===S.d?'on':''}" data-a="decoro" data-v="${i}" aria-pressed="${i===S.d}"><span class="mi scu d${i}">${i===S.d?`<span class="sp">${ic('check',15)}</span>`:''}</span>${n}</button>`).join('')}</div>
 ${D.x2.o?`${h3('La tua foto')}<section class="p righe">${riga('camera','Cambia foto','',freccia,'foto')}</section>`:''}
+${rigaNotifiche()}
 ${aggiungi()}
 ${h3('Accesso')}<section class="p righe">${riga('lock','Cambia PIN','',freccia,'cambia')}${riga('log-out','Esci','',freccia,'esci')}</section>
-<span class="mu centro">Versione 1.0.7</span>`]}};
+<span class="mu centro">Versione ${D.x7?'1.1':'1.0.7'}</span>`]}};
 function disegna(corpo,titolo='',sott='',nav='',campana='',faccia=''){$('#tit').classList.toggle('vol',!!faccia);$('#tit').innerHTML=titolo?faccia+`<b>${titolo}</b><span>${sott}</span>`:'';$('#app').innerHTML=corpo;$('#nav').innerHTML=nav;$('#nav').hidden=!nav;$('#c').innerHTML=campana;document.body.classList.toggle('senza-barra',!nav);
 for(const x of [document.body,document.documentElement])x.classList.toggle('scuro',!nav);DECORI.forEach((x,i)=>document.body.classList.toggle('f'+i,!nav&&i===S.d));const f=$('#foglio');if(f.open)f.close()}
 function pagina(msg=''){const [t,corpo,s]=PAG[V](),n=avvisi().length,voci=[['home','layout-grid','Home'],...(D.x4.length?[['due','k','Cavallo']]:[]),['tre','ticket',soloSingole()?'Lezioni':'Pacchetti'],['set','settings','Impostazioni']],on=V==='uno'||V==='sing'?'tre':V;
@@ -191,6 +212,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 if(a==='tasto')return cifra(v);if(a==='riprova')return apri();if(a==='lungo'){G.n=+v;G.v='';G.m='';return tastiera()}
 if(!D)return;
 if(a==='installa')return installa();
+if(a==='notifiche')return cambiaNotifiche();
 if(a==='box')return storicoBox(D.x4[+v]);
 if(a==='annulla'||a==='indietro')return indietro();
 if(a==='va')vai(v);else if(a==='uno'||a==='sing'){K=+v;vai(a)}
