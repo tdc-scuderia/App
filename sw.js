@@ -4,7 +4,8 @@ self.addEventListener('push', e => {
   try { d = e.data.json(); } catch { /* si mostra comunque qualcosa: un avviso ricevuto non può restare muto */ }
   // il saluto apre il testo: il titolo resta vuoto, perché il nome del maneggio lo mette già il telefono
   const saluto = d.t && !/[.!?,:]$/.test(d.t) ? d.t + '!' : d.t;
-  e.waitUntil(self.registration.showNotification('', { body: [saluto, d.b].filter(Boolean).join(' '), icon: 'icona-192.png' }));
+  const testo = [saluto, d.b].filter(Boolean).join(' ');
+  e.waitUntil(self.registration.showNotification(testo ? '' : 'Terra dei Cavalieri', { body: testo, icon: 'icona-192.png' }));
 });
 // una versione nuova vale subito, senza aspettare che la pagina venga chiusa
 self.addEventListener('install', () => self.skipWaiting());
