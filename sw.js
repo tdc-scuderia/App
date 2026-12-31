@@ -2,8 +2,12 @@
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch { /* si mostra comunque qualcosa: un avviso ricevuto non può restare muto */ }
-  e.waitUntil(self.registration.showNotification(d.t || 'Terra dei Cavalieri', { body: d.b || '', icon: 'icona-192.png' }));
+  // il saluto apre il testo: il titolo resta vuoto, perché il nome del maneggio lo mette già il telefono
+  const saluto = d.t && !/[.!?,:]$/.test(d.t) ? d.t + '!' : d.t;
+  e.waitUntil(self.registration.showNotification('', { body: [saluto, d.b].filter(Boolean).join(' '), icon: 'icona-192.png' }));
 });
+// una versione nuova vale subito, senza aspettare che la pagina venga chiusa
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => l.length ? l[0].focus() : self.clients.openWindow('./')));
