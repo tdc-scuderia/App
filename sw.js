@@ -2,10 +2,11 @@
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch { /* si mostra comunque qualcosa: un avviso ricevuto non può restare muto */ }
-  // il saluto apre il testo: il titolo resta vuoto, perché il nome del maneggio lo mette già il telefono
+  // il saluto apre il testo. Il titolo non può restare vuoto (iPhone ci ripete il nome dell'app, che mette già da sé)
   const saluto = d.t && !/[.!?,:]$/.test(d.t) ? d.t + '!' : d.t;
   const testo = [saluto, d.b].filter(Boolean).join(' ');
-  e.waitUntil(self.registration.showNotification(testo ? '' : 'Terra dei Cavalieri', { body: testo, icon: 'icona-192.png' }));
+  const titolo = d.b === 'Le notifiche sono attive.' ? 'Notifiche' : 'Promemoria';
+  e.waitUntil(self.registration.showNotification(titolo, { body: testo, icon: 'icona-192.png' }));
 });
 // una versione nuova vale subito, senza aspettare che la pagina venga chiusa
 self.addEventListener('install', () => self.skipWaiting());
