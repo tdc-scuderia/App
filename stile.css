@@ -257,9 +257,9 @@ button.sc{display:block;width:100%;text-align:left;font:inherit;color:inherit;bo
 .pal{display:flex;gap:4px}
 .pal i{width:13px;height:13px;border-radius:50%;border:2px solid #CDBDA6;flex:none}
 .pal i.on{background:var(--acc);border-color:var(--acc)}
-#tit{position:absolute;left:20px;right:76px;justify-items:start;text-align:left}
+#tit{position:absolute;left:20px;right:76px;top:20px;justify-items:start;text-align:left}
 #tit b{font-size:21px}
-.campana{position:absolute;right:18px;top:calc(var(--sopra) - 50px);width:42px;height:42px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;z-index:7}
+.campana{position:absolute;right:18px;top:calc(var(--sopra) - 40px);width:42px;height:42px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;z-index:7}
 .campana em{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--rosso);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center}
 .nt.r{color:var(--r)!important}
 .nt.g{color:var(--g)!important}
