@@ -67,7 +67,7 @@ function installa(){if(invito){invito.prompt();invito=null;return pagina()}
 $('#foglio').innerHTML=`<div class="man"></div><div class="tf"><b>Sull’iPhone</b><span><button type="button" class="chiudi" data-a="chiudi">Chiudi</button></span></div><div class="corpo"><section class="p righe">${riga('share','1. Tocca Condividi','')}${riga('plus-square','2. Aggiungi alla schermata Home','')}${riga('check','3. Tocca Aggiungi','')}</section></div>`;$('#foglio').showModal()}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();invito=e;if(D&&V==='set')pagina()});
 addEventListener('appinstalled',()=>{invito=null;if(D&&V==='set')pagina()});
-for(const t of [['Ottanio','#1D5C66'],['Oliva','#5B5F2C'],['Prugna','#5E2F58'],['Indaco','#3D3A78'],['Nero','#242528'],['Ardesia','#3E566A']])if(!TEMI.some(x=>x[1]===t[1]))TEMI.push(t);
+for(const t of [['Ottanio','#1D5C66'],['Oliva','#5B5F2C'],['Prugna','#5E2F58'],['Ambra','#B87520'],['Indaco','#3D3A78'],['Nero','#242528'],['Ardesia','#3E566A']])if(!TEMI.some(x=>x[1]===t[1]))TEMI.push(t);
 let D=null,V='home',K=0,pile=[],Z='',attesaPop=0,storia=0,S={c:TEMI[0][1],d:0},ora='',G={},base='';
 try{Object.assign(S,JSON.parse(localStorage.getItem('p')||'{}'))}catch{}
 if(!TEMI.some(x=>x[1]===S.c))S.c=TEMI[0][1];S.d=DECORI[S.d]?S.d:0;
